@@ -1,0 +1,7 @@
+COLUMNS IN BUSES TABLE:
+- id (int(11))
+- bus_number (varchar(20))
+- type (enum('AC','Non-AC'))
+- seat_layout_json (longtext)
+- seat_count (int(11))
+- created_at (timestamp)
