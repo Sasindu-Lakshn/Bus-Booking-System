@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../api/api';
+import { MapPin, Navigation } from 'lucide-react';
 
-
-const LocationSearch = ({ label, placeholder, value, onChange, icon: Icon }) => {
+const LocationSearch = ({ label, placeholder, value, onChange }) => {
     const [query, setQuery] = useState('');
     const [suggestions, setSuggestions] = useState([]);
     const [isOpen, setIsOpen] = useState(false);
@@ -52,7 +52,10 @@ const LocationSearch = ({ label, placeholder, value, onChange, icon: Icon }) => 
 
     return (
         <div className="relative" ref={wrapperRef}>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">{label}</label>
+            <label className="block text-xs font-bold text-cyan-300 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                <MapPin size={14} className="text-cyan-400" />
+                {label}
+            </label>
             <div className="relative">
                 <input
                     type="text"
@@ -60,24 +63,27 @@ const LocationSearch = ({ label, placeholder, value, onChange, icon: Icon }) => 
                     onChange={(e) => handleSearch(e.target.value)}
                     onFocus={() => query.length >= 2 && setIsOpen(true)}
                     placeholder={placeholder}
-                    className="input-field w-full"
+                    className="w-full bg-slate-900/80 backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-semibold py-3.5 px-4 rounded-2xl shadow-lg transition-all duration-300 outline-none text-sm"
                 />
             </div>
 
             {isOpen && (
-                <div className="absolute z-10 w-full mt-1 glass-morphism rounded-lg shadow-xl max-h-60 overflow-auto">
+                <div className="absolute z-50 w-full mt-2 bg-slate-900/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl max-h-60 overflow-auto divide-y divide-white/5 animate-in fade-in duration-200">
                     {loading ? (
-                        <div className="p-4 text-center text-sm text-gray-400">Loading...</div>
+                        <div className="p-4 text-center text-sm text-cyan-400 font-medium animate-pulse">Searching locations...</div>
                     ) : suggestions.length > 0 ? (
                         suggestions.map((loc) => (
                             <button
                                 key={loc.id}
                                 onClick={() => handleSelect(loc)}
-                                className="w-full text-left px-4 py-3 hover:bg-primary-500 hover:bg-opacity-20 transition-colors flex items-center gap-3"
+                                className="w-full text-left px-4 py-3 hover:bg-cyan-500/20 transition-all flex items-center gap-3 group"
                             >
+                                <div className="p-2 rounded-xl bg-white/5 group-hover:bg-cyan-500/30 text-cyan-400 transition-colors">
+                                    <Navigation size={14} />
+                                </div>
                                 <div>
-                                    <div className="text-white font-medium">{loc.name}</div>
-                                    <div className="text-xs text-gray-400">{loc.district}</div>
+                                    <div className="text-white font-bold text-sm group-hover:text-cyan-300 transition-colors">{loc.name}</div>
+                                    <div className="text-xs text-gray-400">{loc.district} District</div>
                                 </div>
                             </button>
                         ))
