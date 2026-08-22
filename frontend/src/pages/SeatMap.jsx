@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import api from '../api/api';
+import { useAuth } from '../context/AuthContext';
 import { Bus, User, Phone, CheckCircle, ArrowLeft, CreditCard, AlertCircle, Compass, ShieldCheck } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { format } from 'date-fns';
@@ -8,14 +9,35 @@ import { format } from 'date-fns';
 const SeatMap = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
+    const { user } = useAuth();
     const [data, setData] = useState(null);
     const [selectedSeats, setSelectedSeats] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [passengerInfo, setPassengerInfo] = useState({ name: '', phone: '' });
+    const [passengerInfo, setPassengerInfo] = useState({ name: user?.name || '', phone: user?.phone || '' });
     const [isCheckingOut, setIsCheckingOut] = useState(false);
 
     useEffect(() => {
         fetchSeatMap();
+    }, [id]);
+
+    // Restore pending seats if returning from login
+    useEffect(() => {
+        const saved = sessionStorage.getItem('pendingSeats');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (String(parsed.scheduleId) === String(id)) {
+                    if (parsed.selectedSeats) setSelectedSeats(parsed.selectedSeats);
+                    if (parsed.passengerInfo) setPassengerInfo(parsed.passengerInfo);
+                    if (parsed.paymentMethod) setPaymentMethod(parsed.paymentMethod);
+                    toast.success('Your seat selection has been restored!');
+                }
+            } catch (e) {
+                console.error('Failed to parse pending seats', e);
+            }
+            sessionStorage.removeItem('pendingSeats');
+        }
     }, [id]);
 
     const fetchSeatMap = async () => {
@@ -48,6 +70,19 @@ const SeatMap = () => {
     const handleBooking = async (e) => {
         e.preventDefault();
         if (selectedSeats.length === 0) return toast.error('Please select at least one seat');
+
+        // If user is not logged in, redirect to login page seamlessly
+        if (!user) {
+            toast.error('Please log in or sign up to complete your booking');
+            sessionStorage.setItem('pendingSeats', JSON.stringify({
+                scheduleId: id,
+                selectedSeats,
+                passengerInfo,
+                paymentMethod
+            }));
+            navigate('/login', { state: { from: location } });
+            return;
+        }
 
         setIsCheckingOut(true);
         try {
