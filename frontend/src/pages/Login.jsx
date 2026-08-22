@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import { GoogleLogin } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
+import { ArrowLeft, Bus, Lock, Mail, Eye, EyeOff, LogIn } from 'lucide-react';
 
 const Login = () => {
     const { login, googleLogin } = useAuth();
@@ -50,14 +51,11 @@ const Login = () => {
             const data = await login(email, password);
             toast.success('Login successful!');
 
-            // Role-based redirection
             if (data.user.role === 'admin') {
                 navigate('/admin/dashboard', { replace: true });
             } else if (data.user.role === 'operator') {
                 navigate('/operator/dashboard', { replace: true });
             } else {
-                // If there's a 'from' location (e.g. from a protected route attempt), go there
-                // Otherwise go to passenger home
                 navigate(from === '/' ? '/passenger' : from, { replace: true });
             }
         } catch (error) {
@@ -68,44 +66,58 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-dark p-4 relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary-500 opacity-10 blur-[100px] -mr-48 -mt-48 rounded-full"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-500 opacity-10 blur-[100px] -ml-48 -mb-48 rounded-full"></div>
+        <div className="min-h-screen flex items-center justify-center bg-[#070913] p-4 relative overflow-hidden text-white font-sans">
+            {/* Ambient Background Glow Orbs */}
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/15 rounded-full blur-[120px] pointer-events-none"></div>
 
             <div className="w-full max-w-md relative z-10">
-                <Link to="/" className="inline-flex items-center text-gray-400 hover:text-white transition-colors mb-8">
+                <Link to="/" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors mb-6 text-sm font-bold bg-cyan-500/10 border border-cyan-500/30 px-4 py-2 rounded-xl">
+                    <ArrowLeft size={16} />
                     <span>Back to Home</span>
                 </Link>
 
-                <div className="glass-morphism rounded-3xl p-8 shadow-2xl">
-                    <div className="text-center mb-10">
-                        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Welcome Back</h2>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm">Log in to manage your bookings and travel</p>
+                <div className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-8 border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] ring-1 ring-white/10 relative overflow-hidden">
+                    <div className="absolute -top-20 -right-20 w-40 h-40 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div className="text-center mb-8 relative z-10">
+                        <div className="inline-flex p-3 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/30 mb-4">
+                            <Bus size={28} />
+                        </div>
+                        <h2 className="text-3xl font-black bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+                            Welcome Back
+                        </h2>
+                        <p className="text-gray-400 text-xs font-semibold mt-1">Log in to manage your tickets and journeys</p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-6" method="post" action="#">
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Email Address</label>
-                            <div className="relative">
-                                <input
-                                    type="email"
-                                    name="email"
-                                    id="email"
-                                    autoComplete="username"
-                                    required
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="your@email.com"
-                                    className="input-field w-full"
-                                />
-                            </div>
+                    <form onSubmit={handleSubmit} className="space-y-5 relative z-10" method="post" action="#">
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <Mail size={14} className="text-cyan-400" />
+                                Email Address
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                autoComplete="username"
+                                required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="your@email.com"
+                                className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg"
+                            />
                         </div>
 
-                        <div className="space-y-1">
-                            <div className="flex justify-between items-center">
-                                <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Password</label>
-                                <Link to="/forgot-password" size="xs" className="text-xs text-primary-500 hover:text-primary-400">Forgot password?</Link>
+                        <div>
+                            <div className="flex justify-between items-center mb-1.5">
+                                <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest flex items-center gap-1.5">
+                                    <Lock size={14} className="text-cyan-400" />
+                                    Password
+                                </label>
+                                <Link to="/forgot-password" className="text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                    Forgot password?
+                                </Link>
                             </div>
                             <div className="relative">
                                 <input
@@ -117,14 +129,14 @@ const Login = () => {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="••••••••"
-                                    className="input-field w-full pr-12"
+                                    className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg pr-12"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors text-xs font-bold uppercase"
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors p-1"
                                 >
-                                    {showPassword ? 'Hide' : 'Show'}
+                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
                             </div>
                         </div>
@@ -132,23 +144,26 @@ const Login = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="btn-primary w-full py-3 flex items-center justify-center"
+                            className="w-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-extrabold text-sm py-4 rounded-2xl shadow-lg shadow-cyan-500/30 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider mt-2"
                         >
                             {loading ? (
-                                <div className="h-5 w-5 border-2 border-white border-opacity-30 border-t-white rounded-full animate-spin"></div>
+                                <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                             ) : (
-                                <span>Sign In</span>
+                                <>
+                                    <LogIn size={18} />
+                                    <span>Sign In</span>
+                                </>
                             )}
                         </button>
                     </form>
 
-                    <div className="mt-8 flex items-center gap-4">
-                        <hr className="flex-1 border-white border-opacity-5" />
-                        <span className="text-xs text-gray-500 uppercase tracking-wider">Or</span>
-                        <hr className="flex-1 border-white border-opacity-5" />
+                    <div className="mt-6 flex items-center gap-4 relative z-10">
+                        <hr className="flex-1 border-white/10" />
+                        <span className="text-[10px] font-bold text-cyan-300 uppercase tracking-widest">Or Continue With</span>
+                        <hr className="flex-1 border-white/10" />
                     </div>
 
-                    <div className="mt-8 flex justify-center">
+                    <div className="mt-6 flex justify-center relative z-10">
                         <GoogleLogin
                             onSuccess={handleGoogleSuccess}
                             onError={handleGoogleError}
@@ -157,9 +172,11 @@ const Login = () => {
                         />
                     </div>
 
-                    <div className="mt-8 text-center text-sm">
-                        <span className="text-gray-600 dark:text-gray-400">Don't have an account? </span>
-                        <Link to="/register" className="text-primary-500 font-semibold hover:text-primary-400">Create Account</Link>
+                    <div className="mt-6 text-center text-xs font-semibold relative z-10">
+                        <span className="text-gray-400">Don't have an account? </span>
+                        <Link to="/register" className="text-cyan-400 font-extrabold hover:text-cyan-300 hover:underline ml-1">
+                            Create Account
+                        </Link>
                     </div>
                 </div>
             </div>

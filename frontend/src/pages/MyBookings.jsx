@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/api';
-
 import { toast } from 'react-hot-toast';
 import { format } from 'date-fns';
 import { generateTicketPDF } from '../utils/ticketGenerator';
-import { Trash2 } from 'lucide-react';
+import { Trash2, Download, XCircle, Bus, Calendar, Clock, MapPin, Ticket } from 'lucide-react';
 
 const MyBookings = () => {
     const navigate = useNavigate();
@@ -65,85 +64,106 @@ const MyBookings = () => {
         }
     };
 
-    if (loading) return <div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div></div>;
+    if (loading) {
+        return (
+            <div className="min-h-[500px] flex flex-col items-center justify-center">
+                <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin"></div>
+                <p className="mt-4 text-sm text-cyan-400 font-bold animate-pulse">Loading your bookings...</p>
+            </div>
+        );
+    }
 
     return (
-        <div className="max-w-5xl mx-auto px-4 py-8">
-            <h1 className="text-3xl font-bold mb-8">My Bookings</h1>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-white font-sans">
+            <div className="flex items-center gap-3 mb-8">
+                <div className="p-3 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/30">
+                    <Ticket size={24} />
+                </div>
+                <div>
+                    <h1 className="text-3xl font-black bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+                        My Travel Bookings
+                    </h1>
+                    <p className="text-xs text-gray-400 font-semibold mt-0.5">View, download, or manage your intercity bus passes</p>
+                </div>
+            </div>
 
             {bookings.length > 0 ? (
                 <div className="space-y-6">
                     {bookings.map((booking) => {
                         const departureDate = new Date(booking.departure_datetime);
                         const isUpcoming = departureDate.getTime() - new Date().getTime() > 3600000;
-                        const canCancel = booking.status !== 'CANCELLED' && isUpcoming;
 
                         return (
-                            <div key={booking.id} className="glass-morphism rounded-3xl overflow-hidden group hover:border-primary-500/30 transition-all">
-                                <div className="p-6 md:p-8 flex flex-col md:flex-row gap-8">
-                                    {/* Date & Ref */}
-                                    <div className="md:w-32 flex flex-col items-center justify-center p-4 bg-dark-lightest rounded-2xl border border-white/5">
-                                        <span className="text-sm font-bold text-primary-400 uppercase tracking-tighter">{format(departureDate, 'MMM')}</span>
-                                        <span className="text-3xl font-bold text-white leading-none my-1">{format(departureDate, 'dd')}</span>
-                                        <span className="text-[10px] text-gray-500 font-mono mt-1">{booking.booking_ref}</span>
+                            <div key={booking.id} className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl hover:border-cyan-500/40 transition-all duration-300 group">
+                                <div className="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-center">
+                                    {/* Date & Ref Badge */}
+                                    <div className="md:w-36 w-full flex flex-col items-center justify-center p-4 bg-[#070b19] rounded-2xl border border-white/10 shadow-inner">
+                                        <span className="text-xs font-black text-cyan-400 uppercase tracking-widest">{format(departureDate, 'MMM yyyy')}</span>
+                                        <span className="text-4xl font-black text-white leading-none my-1.5">{format(departureDate, 'dd')}</span>
+                                        <span className="text-[10px] text-cyan-300/80 font-mono font-bold mt-1 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">{booking.booking_ref}</span>
                                     </div>
 
-                                    {/* Route & Info */}
-                                    <div className="flex-grow space-y-4">
+                                    {/* Route & Journey Details */}
+                                    <div className="flex-grow space-y-4 w-full">
                                         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-widest ${booking.status === 'PAID' ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
-                                                booking.status === 'CANCELLED' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-                                                    'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'
-                                                }`}>
+                                            <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider border ${
+                                                booking.status === 'PAID' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' :
+                                                booking.status === 'CANCELLED' ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' :
+                                                'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                                            }`}>
                                                 {booking.status}
                                             </span>
-                                            <h3 className="text-xl font-bold text-white tracking-tight">{booking.from_name} <span className="text-primary-500 mx-1">→</span> {booking.to_name}</h3>
+                                            <h3 className="text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                                                {booking.from_name} <span className="text-cyan-400 font-bold">→</span> {booking.to_name}
+                                            </h3>
                                         </div>
 
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-                                            <div className="space-y-1">
-                                                <p className="text-gray-500 font-bold uppercase tracking-wider">Departure</p>
-                                                <p className="text-white font-medium">{format(departureDate, 'p')}</p>
+                                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-xs bg-white/5 p-4 rounded-2xl border border-white/5">
+                                            <div>
+                                                <p className="text-cyan-300 font-bold uppercase tracking-wider text-[10px] mb-1">Departure Time</p>
+                                                <p className="text-white font-extrabold text-sm">{format(departureDate, 'p')}</p>
                                             </div>
-                                            <div className="space-y-1">
-                                                <p className="text-gray-500 font-bold uppercase tracking-wider">Seats</p>
-                                                <p className="text-white font-medium">{booking.seats.join(', ')}</p>
+                                            <div>
+                                                <p className="text-cyan-300 font-bold uppercase tracking-wider text-[10px] mb-1">Reserved Seats</p>
+                                                <p className="text-white font-extrabold text-sm">{booking.seats.join(', ')}</p>
                                             </div>
-                                            <div className="space-y-1">
-                                                <p className="text-gray-500 font-bold uppercase tracking-wider">Total Fare</p>
-                                                <p className="text-primary-400 font-bold text-sm">LKR {booking.total_amount}</p>
+                                            <div>
+                                                <p className="text-cyan-300 font-bold uppercase tracking-wider text-[10px] mb-1">Total Paid</p>
+                                                <p className="text-cyan-400 font-black text-sm">LKR {parseFloat(booking.total_amount).toLocaleString()}</p>
                                             </div>
                                         </div>
                                     </div>
 
-                                    {/* Actions */}
-                                    <div className="flex md:flex-col gap-3 justify-center min-w-[160px]">
+                                    {/* Action Buttons */}
+                                    <div className="flex md:flex-col gap-3 justify-center w-full md:w-48 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
                                         {booking.status === 'PAID' && (
                                             <button
                                                 onClick={() => handleDownload(booking.id)}
-                                                className="flex-1 flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 text-white py-2.5 rounded-xl transition-all text-xs font-bold shadow-lg shadow-primary-600/20"
+                                                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white py-3 rounded-2xl transition-all text-xs font-extrabold shadow-lg shadow-cyan-500/25 uppercase tracking-wider cursor-pointer"
                                             >
-                                                <span className="uppercase tracking-widest">Download Ticket</span>
+                                                <Download size={15} />
+                                                <span>Download Ticket</span>
                                             </button>
                                         )}
 
                                         {booking.status !== 'CANCELLED' && (
                                             <button
                                                 onClick={() => handleCancel(booking.id, booking.departure_datetime)}
-                                                className="flex-1 flex items-center justify-center gap-2 border border-red-500/20 hover:bg-red-500 hover:text-white text-red-400 py-2.5 rounded-xl transition-all text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed group/btn"
+                                                className="w-full flex items-center justify-center gap-2 border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-300 py-3 rounded-2xl transition-all text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed uppercase tracking-wider cursor-pointer"
                                                 disabled={!isUpcoming}
                                             >
-                                                <span className="uppercase tracking-widest group-hover/btn:scale-110 transition-transform">Cancel Journey</span>
+                                                <XCircle size={15} />
+                                                <span>Cancel Pass</span>
                                             </button>
                                         )}
 
                                         {booking.status === 'CANCELLED' && (
                                             <button
                                                 onClick={() => handleDelete(booking.id)}
-                                                className="flex-1 flex items-center justify-center gap-2 border border-gray-600 hover:bg-gray-700 hover:text-white text-gray-400 py-2.5 rounded-xl transition-all text-xs font-bold"
+                                                className="w-full flex items-center justify-center gap-2 border border-white/15 bg-white/5 hover:bg-white/10 text-gray-300 py-3 rounded-2xl transition-all text-xs font-bold uppercase tracking-wider cursor-pointer"
                                             >
-                                                <Trash2 size={14} />
-                                                <span className="uppercase tracking-widest">Remove</span>
+                                                <Trash2 size={15} />
+                                                <span>Remove</span>
                                             </button>
                                         )}
                                     </div>
@@ -153,10 +173,18 @@ const MyBookings = () => {
                     })}
                 </div>
             ) : (
-                <div className="glass-morphism rounded-3xl p-20 text-center">
-                    <h3 className="text-xl font-bold mb-2 text-white">No bookings yet</h3>
-                    <p className="text-gray-400 mb-8">You haven't made any bus bookings yet. Ready to start your journey?</p>
-                    <button onClick={() => navigate('/')} className="btn-primary">Find a Bus</button>
+                <div className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-16 text-center border border-white/15 shadow-2xl">
+                    <div className="p-4 rounded-full bg-cyan-500/10 text-cyan-400 w-fit mx-auto mb-4 border border-cyan-500/20">
+                        <Bus size={32} />
+                    </div>
+                    <h3 className="text-xl font-black mb-2 text-white">No active bookings yet</h3>
+                    <p className="text-gray-400 text-sm mb-6 max-w-md mx-auto">You haven't booked any bus passes yet. Search for your route and book your first journey!</p>
+                    <button 
+                        onClick={() => navigate('/')} 
+                        className="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-extrabold text-sm py-3.5 px-8 rounded-2xl shadow-lg shadow-cyan-500/30 uppercase tracking-wider cursor-pointer"
+                    >
+                        Find a Bus Now
+                    </button>
                 </div>
             )}
         </div>

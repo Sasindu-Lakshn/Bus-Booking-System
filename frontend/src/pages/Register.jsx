@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-
 import { toast } from 'react-hot-toast';
+import { ArrowLeft, Bus, Lock, Mail, User, Phone, UserCheck, Eye, EyeOff, UserPlus } from 'lucide-react';
 
 const Register = () => {
     const { register } = useAuth();
@@ -49,91 +49,101 @@ const Register = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-dark p-4 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary-500 opacity-10 blur-[100px] -mr-48 -mt-48 rounded-full"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-500 opacity-10 blur-[100px] -ml-48 -mb-48 rounded-full"></div>
+        <div className="min-h-screen flex items-center justify-center bg-[#070913] p-4 relative overflow-hidden text-white font-sans my-8">
+            {/* Ambient Background Glow Orbs */}
+            <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-indigo-500/15 rounded-full blur-[120px] pointer-events-none"></div>
 
             <div className="w-full max-w-md relative z-10">
-                <Link to="/" className="inline-flex items-center text-gray-400 hover:text-white transition-colors mb-8">
+                <Link to="/" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors mb-6 text-sm font-bold bg-cyan-500/10 border border-cyan-500/30 px-4 py-2 rounded-xl">
+                    <ArrowLeft size={16} />
                     <span>Back to Home</span>
                 </Link>
 
-                <div className="glass-morphism rounded-3xl p-8 shadow-2xl">
-                    <div className="text-center mb-8">
-                        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Create Account</h2>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm">Join RideSmart for seamless travel booking</p>
+                <div className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-8 border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] ring-1 ring-white/10 relative overflow-hidden">
+                    <div className="absolute -top-20 -right-20 w-40 h-40 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div className="text-center mb-8 relative z-10">
+                        <div className="inline-flex p-3 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/30 mb-4">
+                            <Bus size={28} />
+                        </div>
+                        <h2 className="text-3xl font-black bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+                            Create Account
+                        </h2>
+                        <p className="text-gray-400 text-xs font-semibold mt-1">Join RideSmart for seamless intercity travel</p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Full Name</label>
-                            <div className="relative">
-                                <input
-                                    name="name"
-                                    type="text"
-                                    required
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    placeholder="John Doe"
-                                    className="input-field w-full"
-                                />
-                            </div>
+                    <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <User size={14} className="text-cyan-400" />
+                                Full Name
+                            </label>
+                            <input
+                                name="name"
+                                type="text"
+                                required
+                                value={formData.name}
+                                onChange={handleChange}
+                                placeholder="John Doe"
+                                className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg"
+                            />
                         </div>
 
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Email Address</label>
-                            <div className="relative">
-                                <input
-                                    name="email"
-                                    type="email"
-                                    required
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="your@email.com"
-                                    className="input-field w-full"
-                                />
-                            </div>
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <Mail size={14} className="text-cyan-400" />
+                                Email Address
+                            </label>
+                            <input
+                                name="email"
+                                type="email"
+                                required
+                                value={formData.email}
+                                onChange={handleChange}
+                                placeholder="your@email.com"
+                                className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg"
+                            />
                         </div>
 
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Phone Number</label>
-                            <div className="relative">
-                                <input
-                                    name="phone"
-                                    type="tel"
-                                    required
-                                    value={formData.phone}
-                                    onChange={handleChange}
-                                    placeholder="+94 7X XXX XXXX"
-                                    className="input-field w-full"
-                                />
-                            </div>
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <Phone size={14} className="text-cyan-400" />
+                                Phone Number
+                            </label>
+                            <input
+                                name="phone"
+                                type="tel"
+                                required
+                                value={formData.phone}
+                                onChange={handleChange}
+                                placeholder="+94 7X XXX XXXX"
+                                className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg"
+                            />
                         </div>
 
-
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">I am a...</label>
-                            <div className="relative">
-                                <select
-                                    name="role"
-                                    value={formData.role}
-                                    onChange={handleChange}
-                                    className="input-field w-full appearance-none cursor-pointer"
-                                >
-                                    <option value="passenger">Passenger - Book and manage my bus tickets</option>
-                                    <option value="operator">Operator - Request staff access (requires approval)</option>
-                                    <option value="admin">Admin - Request admin access (requires approval)</option>
-                                </select>
-                            </div>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                {formData.role === 'passenger' && '✓ Book tickets, view schedules, manage bookings'}
-                                {formData.role === 'operator' && '✓ Request staff access (requires approval)'}
-                                {formData.role === 'admin' && '✓ Request admin access (requires approval)'}
-                            </p>
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <UserCheck size={14} className="text-cyan-400" />
+                                Account Type
+                            </label>
+                            <select
+                                name="role"
+                                value={formData.role}
+                                onChange={handleChange}
+                                className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white font-bold py-3.5 px-4 rounded-2xl text-sm outline-none cursor-pointer"
+                            >
+                                <option value="passenger" className="bg-slate-900 text-white">Passenger - Book & manage my bus tickets</option>
+                                <option value="operator" className="bg-slate-900 text-white">Operator - Manage buses & schedules (requires approval)</option>
+                                <option value="admin" className="bg-slate-900 text-white">Admin - System administration (requires approval)</option>
+                            </select>
                         </div>
 
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Password</label>
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <Lock size={14} className="text-cyan-400" />
+                                Password
+                            </label>
                             <div className="relative">
                                 <input
                                     name="password"
@@ -142,20 +152,23 @@ const Register = () => {
                                     value={formData.password}
                                     onChange={handleChange}
                                     placeholder="••••••••"
-                                    className="input-field w-full pr-12"
+                                    className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg pr-12"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors text-xs font-bold uppercase"
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors p-1"
                                 >
-                                    {showPassword ? 'Hide' : 'Show'}
+                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
                             </div>
                         </div>
 
-                        <div className="space-y-1">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-400">Confirm Password</label>
+                        <div>
+                            <label className="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-1.5 block flex items-center gap-1.5">
+                                <Lock size={14} className="text-cyan-400" />
+                                Confirm Password
+                            </label>
                             <div className="relative">
                                 <input
                                     name="confirmPassword"
@@ -164,14 +177,14 @@ const Register = () => {
                                     value={formData.confirmPassword}
                                     onChange={handleChange}
                                     placeholder="••••••••"
-                                    className="input-field w-full pr-12"
+                                    className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white placeholder-gray-400 font-bold py-3.5 px-4 rounded-2xl text-sm outline-none transition-all shadow-lg pr-12"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors text-xs font-bold uppercase"
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors p-1"
                                 >
-                                    {showConfirmPassword ? 'Hide' : 'Show'}
+                                    {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
                             </div>
                         </div>
@@ -179,19 +192,24 @@ const Register = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="btn-primary w-full py-3 mt-4 flex items-center justify-center"
+                            className="w-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-extrabold text-sm py-4 rounded-2xl shadow-lg shadow-cyan-500/30 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider mt-4"
                         >
                             {loading ? (
-                                <div className="h-5 w-5 border-2 border-white border-opacity-30 border-t-white rounded-full animate-spin"></div>
+                                <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                             ) : (
-                                <span>Sign Up</span>
+                                <>
+                                    <UserPlus size={18} />
+                                    <span>Create Account</span>
+                                </>
                             )}
                         </button>
                     </form>
 
-                    <div className="mt-8 text-center text-sm">
-                        <span className="text-gray-600 dark:text-gray-400">Already have an account? </span>
-                        <Link to="/login" className="text-primary-500 font-semibold hover:text-primary-400">Sign In</Link>
+                    <div className="mt-6 text-center text-xs font-semibold relative z-10">
+                        <span className="text-gray-400">Already have an account? </span>
+                        <Link to="/login" className="text-cyan-400 font-extrabold hover:text-cyan-300 hover:underline ml-1">
+                            Sign In
+                        </Link>
                     </div>
                 </div>
             </div>
