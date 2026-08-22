@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
+    "setup-db": "node database/setup_cloud_db.js",
+    "migrate": "node database/migrate.js",
     "seed": "node database/seed.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
