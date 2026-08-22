@@ -78,8 +78,8 @@ const Home = () => {
                     </div>
 
                     {/* Pop-Out Glassmorphism Search Box */}
-                    <div className="bg-slate-900/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 max-w-5xl mx-auto border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/10 relative overflow-hidden">
-                        <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 max-w-5xl mx-auto border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] ring-1 ring-white/10 relative overflow-visible z-20">
+                        <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none overflow-hidden"></div>
                         
                         <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end relative z-10">
                             <LocationSearch
