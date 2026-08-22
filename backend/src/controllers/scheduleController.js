@@ -33,7 +33,7 @@ const searchSchedules = async (req, res, next) => {
         // For each schedule, let's also get the number of available seats
         for (let row of rows) {
             const [bookings] = await db.execute(
-                'SELECT COUNT(bs.id) as booked_count FROM booking_seats bs JOIN bookings b ON bs.booking_id = b.id WHERE b.schedule_id = ? AND b.status != "CANCELLED"',
+                "SELECT COUNT(bs.id) as booked_count FROM booking_seats bs JOIN bookings b ON bs.booking_id = b.id WHERE b.schedule_id = ? AND b.status != 'CANCELLED'",
                 [row.id]
             );
             row.available_seats = row.seat_count - bookings[0].booked_count;
@@ -79,7 +79,7 @@ const getScheduleSeatMap = async (req, res, next) => {
             SELECT bs.seat_number, b.status
             FROM booking_seats bs
             JOIN bookings b ON bs.booking_id = b.id
-            WHERE b.schedule_id = ? AND b.status != "CANCELLED"
+            WHERE b.schedule_id = ? AND b.status != 'CANCELLED'
         `, [id]);
 
         res.json({
@@ -133,7 +133,7 @@ const deleteSchedule = async (req, res, next) => {
         const { id } = req.params;
 
         // Check if there are any bookings for this schedule
-        const [bookings] = await db.execute('SELECT id FROM bookings WHERE schedule_id = ? AND status != "CANCELLED"', [id]);
+        const [bookings] = await db.execute("SELECT id FROM bookings WHERE schedule_id = ? AND status != 'CANCELLED'", [id]);
 
         if (bookings.length > 0) {
             const { force } = req.query;

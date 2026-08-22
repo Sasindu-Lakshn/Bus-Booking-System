@@ -16,7 +16,7 @@ const getOperatorSchedules = async (req, res, next) => {
         // Add occupancy info
         for (let row of rows) {
             const [bookings] = await db.execute(
-                'SELECT COUNT(bs.id) as booked_count FROM booking_seats bs JOIN bookings b ON bs.booking_id = b.id WHERE b.schedule_id = ? AND b.status != "CANCELLED"',
+                "SELECT COUNT(bs.id) as booked_count FROM booking_seats bs JOIN bookings b ON bs.booking_id = b.id WHERE b.schedule_id = ? AND b.status != 'CANCELLED'",
                 [row.id]
             );
             row.booked_count = bookings[0].booked_count;
@@ -47,7 +47,7 @@ const getPassengerList = async (req, res, next) => {
                    GROUP_CONCAT(bs.seat_number) as seats
             FROM bookings b
             JOIN booking_seats bs ON b.id = bs.booking_id
-            WHERE b.schedule_id = ? AND b.status != "CANCELLED"
+            WHERE b.schedule_id = ? AND b.status != 'CANCELLED'
             GROUP BY b.id
         `;
         const [rows] = await db.execute(query, [id]);

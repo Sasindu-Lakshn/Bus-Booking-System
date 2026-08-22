@@ -40,23 +40,23 @@ const getReports = async (req, res, next) => {
         const [dailyBookings] = await db.execute(`
             SELECT DATE(created_at) as date, COUNT(*) as count, SUM(total_amount) as revenue 
             FROM bookings 
-            WHERE status = "PAID" 
+            WHERE status = 'PAID' 
             GROUP BY DATE(created_at) 
             ORDER BY date DESC LIMIT 30
         `);
 
         const [cancellations] = await db.execute(`
-            SELECT COUNT(*) as count FROM bookings WHERE status = "CANCELLED"
+            SELECT COUNT(*) as count FROM bookings WHERE status = 'CANCELLED'
         `);
 
         const [totalRevenue] = await db.execute(`
-            SELECT SUM(total_amount) as total FROM bookings WHERE status = "PAID"
+            SELECT SUM(total_amount) as total FROM bookings WHERE status = 'PAID'
         `);
 
         const [monthlyRevenue] = await db.execute(`
             SELECT DATE_FORMAT(created_at, '%Y-%m') as month, SUM(total_amount) as revenue
             FROM bookings
-            WHERE status = "PAID" AND created_at >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
+            WHERE status = 'PAID' AND created_at >= DATE_SUB(NOW(), INTERVAL 12 MONTH)
             GROUP BY DATE_FORMAT(created_at, '%Y-%m')
             ORDER BY month ASC
         `);

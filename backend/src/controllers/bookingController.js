@@ -13,7 +13,7 @@ const createBooking = async (req, res, next) => {
 
         // Check if seats are already booked
         const [existing] = await connection.query(
-            'SELECT seat_number FROM booking_seats bs JOIN bookings b ON bs.booking_id = b.id WHERE b.schedule_id = ? AND bs.seat_number IN (?) AND b.status != "CANCELLED"',
+            "SELECT seat_number FROM booking_seats bs JOIN bookings b ON bs.booking_id = b.id WHERE b.schedule_id = ? AND bs.seat_number IN (?) AND b.status != 'CANCELLED'",
             [scheduleId, seatNumbers]
         );
 
@@ -72,7 +72,7 @@ const processPayment = async (req, res, next) => {
         const txnRef = 'TXN' + Math.random().toString(36).substr(2, 9).toUpperCase();
 
         // Update booking status
-        await connection.execute('UPDATE bookings SET status = "PAID" WHERE id = ?', [bookingId]);
+        await connection.execute("UPDATE bookings SET status = 'PAID' WHERE id = ?", [bookingId]);
 
         // Insert payment record
         await connection.execute(
@@ -158,7 +158,7 @@ const cancelBooking = async (req, res, next) => {
             });
         }
 
-        await db.execute('UPDATE bookings SET status = "CANCELLED" WHERE id = ?', [id]);
+        await db.execute("UPDATE bookings SET status = 'CANCELLED' WHERE id = ?", [id]);
 
         res.json({ success: true, message: 'Booking cancelled successfully' });
     } catch (error) {
