@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api/api';
-import { Bus, User, Phone, CheckCircle, ArrowLeft, CreditCard, AlertCircle } from 'lucide-react';
+import { Bus, User, Phone, CheckCircle, ArrowLeft, CreditCard, AlertCircle, Compass, ShieldCheck } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { format } from 'date-fns';
 
@@ -78,7 +78,14 @@ const SeatMap = () => {
         }
     };
 
-    if (loading) return <div className="min-h-screen flex items-center justify-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div></div>;
+    if (loading) {
+        return (
+            <div className="min-h-[500px] flex flex-col items-center justify-center">
+                <div className="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin"></div>
+                <p className="mt-4 text-sm text-cyan-400 font-bold animate-pulse">Loading bus seat map...</p>
+            </div>
+        );
+    }
 
     const { schedule, booked_seats } = data;
     const layout = schedule?.bus?.seat_layout || { rows: 10, cols: 4 };
@@ -102,10 +109,13 @@ const SeatMap = () => {
                         disabled={isBooked}
                         onClick={() => toggleSeat(seatNum)}
                         className={`
-                            w-10 h-10 rounded-md border text-xs font-bold transition-all
-                            ${isBooked ? 'bg-gray-800 border-gray-700 text-gray-600 cursor-not-allowed' :
-                                isSelected ? 'bg-primary-500 border-primary-400 text-white transform scale-110 shadow-lg shadow-primary-500/20' :
-                                    'bg-dark-lightest border-white border-opacity-10 text-gray-300 hover:border-primary-500 hover:text-primary-500'}
+                            w-11 h-11 rounded-xl border text-xs font-black transition-all flex items-center justify-center cursor-pointer
+                            ${isBooked 
+                                ? 'bg-slate-800/80 border-slate-700 text-slate-600 cursor-not-allowed' :
+                            isSelected 
+                                ? 'bg-gradient-to-tr from-cyan-500 to-indigo-600 border-cyan-300 text-white transform scale-110 shadow-lg shadow-cyan-500/50 ring-2 ring-cyan-400/50' :
+                                'bg-slate-900/90 border-white/20 text-gray-200 hover:border-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 hover:scale-105 shadow-md'
+                            }
                         `}
                     >
                         {seatNum}
@@ -117,41 +127,49 @@ const SeatMap = () => {
                     rowSeats.push(<div key={`aisle-${i}`} className="w-8"></div>);
                 }
             }
-            rows.push(<div key={`row-${i}`} className="flex justify-center gap-2 mb-2">{rowSeats}</div>);
+            rows.push(<div key={`row-${i}`} className="flex justify-center gap-2.5 mb-2.5">{rowSeats}</div>);
         }
         return rows;
     };
 
     return (
         <div className="max-w-6xl mx-auto px-4 py-8">
-            <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors">
-                <ArrowLeft size={18} />
-                <span>Back to Search</span>
+            <button 
+                onClick={() => navigate(-1)} 
+                className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold mb-8 transition-colors bg-cyan-500/10 border border-cyan-500/30 px-4 py-2 rounded-xl w-fit text-sm"
+            >
+                <ArrowLeft size={16} />
+                <span>Back to Search Results</span>
             </button>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Seat Map Area */}
                 <div className="lg:col-span-2">
-                    <div className="glass-morphism rounded-3xl p-8">
-                        <div className="flex justify-between items-center mb-10">
+                    <div className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-8 border border-white/15 shadow-2xl">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4 border-b border-white/10 pb-6">
                             <div>
-                                <h2 className="text-2xl font-bold text-white mb-1">Select Your Seats</h2>
-                                <p className="text-gray-400 text-sm">{schedule.bus.bus_number} • {schedule.bus.type}</p>
+                                <h2 className="text-2xl font-black bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+                                    Select Your Seats
+                                </h2>
+                                <p className="text-gray-400 text-xs mt-1 font-semibold flex items-center gap-2">
+                                    <Bus size={14} className="text-cyan-400" />
+                                    <span>{schedule.bus.bus_number}</span> • <span className="text-cyan-300">{schedule.bus.type}</span>
+                                </p>
                             </div>
-                            <div className="flex gap-4 text-xs">
-                                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-dark-lightest border border-white border-opacity-10"></div><span>Available</span></div>
-                                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-gray-800 border border-gray-700"></div><span>Booked</span></div>
-                                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-primary-500 border border-primary-400"></div><span>Selected</span></div>
+                            <div className="flex gap-4 text-xs font-bold">
+                                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-lg bg-slate-900 border border-white/20"></div><span className="text-gray-300">Available</span></div>
+                                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-lg bg-slate-800 border border-slate-700"></div><span className="text-gray-500">Booked</span></div>
+                                <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-600 border border-cyan-300 shadow-md"></div><span className="text-cyan-300">Selected</span></div>
                             </div>
                         </div>
 
-                        <div className="relative bg-dark-lighter border border-white border-opacity-5 rounded-3xl p-10 overflow-auto">
-                            <div className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                                <div className="w-16 h-2 bg-gray-700 rounded-full mb-1"></div>
-                                <div className="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Front / Entrance</div>
+                        <div className="relative bg-[#070b19] border border-white/10 rounded-3xl p-8 overflow-auto">
+                            <div className="flex flex-col items-center mb-6">
+                                <div className="w-20 h-2 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full mb-1"></div>
+                                <div className="text-[10px] text-cyan-400 font-extrabold uppercase tracking-widest">Driver / Entrance</div>
                             </div>
 
-                            <div className="mt-8 flex flex-col items-center">
+                            <div className="flex flex-col items-center">
                                 {renderSeats()}
                             </div>
                         </div>
@@ -160,76 +178,72 @@ const SeatMap = () => {
 
                 {/* Booking Sidebar */}
                 <div className="space-y-6">
-                    <div className="glass-morphism rounded-3xl p-6">
-                        <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-                            <CheckCircle size={20} className="text-primary-500" />
-                            Booking Summary
+                    <div className="bg-slate-900/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/15 shadow-2xl">
+                        <h3 className="text-lg font-extrabold mb-6 flex items-center gap-2 text-white border-b border-white/10 pb-4">
+                            <CheckCircle size={20} className="text-cyan-400" />
+                            <span>Booking Summary</span>
                         </h3>
 
                         <div className="space-y-4 mb-8">
                             <div className="flex justify-between text-sm">
-                                <span className="text-gray-400">Selected Seats:</span>
-                                <span className="text-white font-bold">{selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None'}</span>
+                                <span className="text-gray-400 font-medium">Selected Seats:</span>
+                                <span className="text-cyan-300 font-black">{selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None'}</span>
                             </div>
                             <div className="flex justify-between text-sm">
-                                <span className="text-gray-400">Unit Price:</span>
-                                <span className="text-white">LKR {schedule.fare}</span>
+                                <span className="text-gray-400 font-medium">Unit Fare:</span>
+                                <span className="text-white font-bold">LKR {parseFloat(schedule.fare).toLocaleString()}</span>
                             </div>
-                            <div className="pt-4 border-t border-white border-opacity-10 flex justify-between items-end">
-                                <span className="text-gray-400">Total Amount:</span>
-                                <span className="text-2xl font-bold text-primary-500">LKR {selectedSeats.length * schedule.fare}</span>
+                            <div className="pt-4 border-t border-white/10 flex justify-between items-end">
+                                <span className="text-gray-400 font-bold text-sm">Total Amount:</span>
+                                <span className="text-2xl font-black text-cyan-400">LKR {(selectedSeats.length * schedule.fare).toLocaleString()}</span>
                             </div>
                         </div>
 
                         <form onSubmit={handleBooking} className="space-y-4">
                             <div className="space-y-4">
-                                <div className="space-y-1">
-                                    <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Passenger Name</label>
-                                    <div className="relative">
-                                        <input
-                                            type="text"
-                                            required
-                                            placeholder="Full Name"
-                                            className="input-field w-full text-sm h-12"
-                                            value={passengerInfo.name}
-                                            onChange={(e) => setPassengerInfo({ ...passengerInfo, name: e.target.value })}
-                                        />
-                                    </div>
+                                <div>
+                                    <label className="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5 block">Passenger Name</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        placeholder="Full Name"
+                                        className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white font-bold py-3.5 px-4 rounded-2xl text-sm outline-none"
+                                        value={passengerInfo.name}
+                                        onChange={(e) => setPassengerInfo({ ...passengerInfo, name: e.target.value })}
+                                    />
                                 </div>
-                                <div className="space-y-1">
-                                    <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Phone Number</label>
-                                    <div className="relative">
-                                        <input
-                                            type="tel"
-                                            required
-                                            placeholder="+94 7X XXX XXXX"
-                                            className="input-field w-full text-sm h-12"
-                                            value={passengerInfo.phone}
-                                            onChange={(e) => setPassengerInfo({ ...passengerInfo, phone: e.target.value })}
-                                        />
-                                    </div>
+                                <div>
+                                    <label className="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5 block">Phone Number</label>
+                                    <input
+                                        type="tel"
+                                        required
+                                        placeholder="+94 7X XXX XXXX"
+                                        className="w-full bg-[#0b1329] backdrop-blur-xl border border-white/20 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/20 text-white font-bold py-3.5 px-4 rounded-2xl text-sm outline-none"
+                                        value={passengerInfo.phone}
+                                        onChange={(e) => setPassengerInfo({ ...passengerInfo, phone: e.target.value })}
+                                    />
                                 </div>
 
                                 <div className="space-y-3 pt-2">
-                                    <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Payment Method</label>
+                                    <label className="text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5 block">Payment Option</label>
                                     <div className="grid grid-cols-2 gap-3">
                                         <button
                                             type="button"
                                             onClick={() => setPaymentMethod('ONLINE')}
-                                            className={`p-4 rounded-2xl border text-left transition-all ${paymentMethod === 'ONLINE' ? 'bg-primary-500/10 border-primary-500 ring-1 ring-primary-500/50' : 'border-white/5 bg-white/5 hover:bg-white/10'}`}
+                                            className={`p-4 rounded-2xl border text-left transition-all ${paymentMethod === 'ONLINE' ? 'bg-cyan-500/15 border-cyan-400 ring-2 ring-cyan-500/40' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}
                                         >
-                                            <CreditCard size={20} className={paymentMethod === 'ONLINE' ? 'text-primary-500 mb-2' : 'text-gray-500 mb-2'} />
-                                            <span className={`block text-xs font-bold ${paymentMethod === 'ONLINE' ? 'text-white' : 'text-gray-400'}`}>Online Card</span>
-                                            <span className="text-[10px] text-gray-500">Instant Booking</span>
+                                            <CreditCard size={20} className={paymentMethod === 'ONLINE' ? 'text-cyan-400 mb-2' : 'text-gray-500 mb-2'} />
+                                            <span className={`block text-xs font-extrabold ${paymentMethod === 'ONLINE' ? 'text-white' : 'text-gray-400'}`}>Online Card</span>
+                                            <span className="text-[10px] text-gray-400">Instant Pass</span>
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setPaymentMethod('COUNTER')}
-                                            className={`p-4 rounded-2xl border text-left transition-all ${paymentMethod === 'COUNTER' ? 'bg-primary-500/10 border-primary-500 ring-1 ring-primary-500/50' : 'border-white/5 bg-white/5 hover:bg-white/10'}`}
+                                            className={`p-4 rounded-2xl border text-left transition-all ${paymentMethod === 'COUNTER' ? 'bg-cyan-500/15 border-cyan-400 ring-2 ring-cyan-500/40' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}
                                         >
-                                            <Bus size={20} className={paymentMethod === 'COUNTER' ? 'text-primary-500 mb-2' : 'text-gray-500 mb-2'} />
-                                            <span className={`block text-xs font-bold ${paymentMethod === 'COUNTER' ? 'text-white' : 'text-gray-400'}`}>At Counter</span>
-                                            <span className="text-[10px] text-gray-500">Pay at Station</span>
+                                            <Bus size={20} className={paymentMethod === 'COUNTER' ? 'text-cyan-400 mb-2' : 'text-gray-500 mb-2'} />
+                                            <span className={`block text-xs font-extrabold ${paymentMethod === 'COUNTER' ? 'text-white' : 'text-gray-400'}`}>At Counter</span>
+                                            <span className="text-[10px] text-gray-400">Pay at Station</span>
                                         </button>
                                     </div>
                                 </div>
@@ -238,13 +252,13 @@ const SeatMap = () => {
                             <button
                                 type="submit"
                                 disabled={isCheckingOut || selectedSeats.length === 0}
-                                className="btn-primary w-full py-4 mt-6 flex items-center justify-center gap-2 shadow-lg shadow-primary-500/20"
+                                className="w-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-cyan-500/30 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 mt-6 uppercase tracking-wider text-sm disabled:opacity-50"
                             >
                                 {isCheckingOut ? (
-                                    <div className="h-5 w-5 border-2 border-white border-opacity-30 border-t-white rounded-full animate-spin"></div>
+                                    <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                                 ) : (
                                     <>
-                                        {paymentMethod === 'ONLINE' ? <CreditCard size={20} /> : <CheckCircle size={20} />}
+                                        {paymentMethod === 'ONLINE' ? <CreditCard size={18} /> : <CheckCircle size={18} />}
                                         <span>{paymentMethod === 'ONLINE' ? 'Confirm & Pay Securely' : 'Reserve Seats Now'}</span>
                                     </>
                                 )}
@@ -252,16 +266,15 @@ const SeatMap = () => {
                         </form>
                     </div>
 
-                    <div className="glass-morphism rounded-3xl p-6 bg-primary-500 bg-opacity-5 border-primary-500 border-opacity-20">
+                    <div className="glass-morphism rounded-3xl p-6 bg-cyan-500/5 border border-cyan-500/20">
                         <div className="flex gap-4">
-                            <div className="bg-primary-500 bg-opacity-10 p-2 rounded-lg h-fit">
-                                <AlertCircle size={20} className="text-primary-500" />
+                            <div className="bg-cyan-500/10 p-2.5 rounded-xl h-fit text-cyan-400">
+                                <AlertCircle size={20} />
                             </div>
                             <div>
-                                <h4 className="font-bold text-sm mb-1">Cancellation Policy</h4>
+                                <h4 className="font-extrabold text-sm mb-1 text-white">Cancellation Guarantee</h4>
                                 <p className="text-xs text-gray-400 leading-relaxed">
-                                    Full refund available if cancelled at least 1 hour before departure.
-                                    Within 1 hour, cancellation is not allowed.
+                                    Full refund available if cancelled up to 1 hour before departure.
                                 </p>
                             </div>
                         </div>
