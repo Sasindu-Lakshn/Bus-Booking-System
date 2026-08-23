@@ -17,16 +17,25 @@ export const ThemeProvider = ({ children }) => {
     });
 
     useEffect(() => {
+        const root = document.documentElement;
+        const body = document.body;
         localStorage.setItem('theme', theme);
+
         if (theme === 'dark') {
-            document.body.classList.add('dark');
+            root.classList.add('dark');
+            root.classList.remove('light');
+            body.classList.add('dark');
+            body.classList.remove('light');
         } else {
-            document.body.classList.remove('dark');
+            root.classList.remove('dark');
+            root.classList.add('light');
+            body.classList.remove('dark');
+            body.classList.add('light');
         }
     }, [theme]);
 
     const toggleTheme = () => {
-        setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+        setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
     };
 
     return (
@@ -35,3 +44,4 @@ export const ThemeProvider = ({ children }) => {
         </ThemeContext.Provider>
     );
 };
+
